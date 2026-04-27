@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>D3 Demo - Devosfera Theme</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="../themes/devosfera/d3/theme.css" />
+    <style>
+      body {
+        background-color: var(--d3-color-background);
+        color: var(--d3-text-primary);
+        font-family: monospace;
+        margin: 0;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .chart-container {
+        background-color: var(--d3-color-background);
+        border: 1px solid var(--d3-border-color);
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 40px;
+      }
+
+      svg {
+        width: 100%;
+        height: auto;
+      }
+
+      .axis {
+        color: var(--d3-text-secondary);
+      }
+
+      .axis-label {
+        fill: var(--d3-text-primary);
+        font-size: 12px;
+      }
+
+      .grid-line {
+        stroke: var(--d3-grid-color);
+        stroke-opacity: 0.1;
+      }
+
+      .tooltip {
+        background-color: var(--d3-color-surface);
+        border: 1px solid var(--d3-border-color);
+        color: var(--d3-text-primary);
+        padding: 8px;
+        border-radius: 4px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        pointer-events: none;
+        opacity: 0;
+        position: absolute;
+      }
+
+      .tooltip.active {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>D3 Charts with Devosfera Theme</h1>
+
+      <!-- Line Chart -->
+      <div class="chart-container">
+        <h2>Line Chart</h2>
+        <svg id="line-chart" width="800" height="400"></svg>
+      </div>
+
+      <!-- Bar Chart -->
+      <div class="chart-container">
+        <h2>Bar Chart</h2>
+        <svg id="bar-chart" width="800" height="400"></svg>
+      </div>
+
+      <!-- Scatter Plot -->
+      <div class="chart-container">
+        <h2>Scatter Plot</h2>
+        <svg id="scatter-chart" width="800" height="400"></svg>
+      </div>
+    </div>
+
+    <script>
+      // Color palette
+      const colors = [
+        '#3b82f6',
+        '#a855f7',
+        '#60a5fa',
+        '#ec4899',
+        '#f59e0b',
+        '#10b981',
+        '#06b6d4',
+        '#8b5cf6',
+      ];
+
+      const theme = {
+        background: '#111111',
+        foreground: '#f5f5f5',
+        grid: '#333333',
+        text: '#a0a0a0',
+      };
+
+      // Line Chart
+      function drawLineChart() {
+        const data = [
+          { x: 0, y: 30 },
+          { x: 1, y: 50 },
+          { x: 2, y: 40 },
+          { x: 3, y: 60 },
+          { x: 4, y: 55 },
+          { x: 5, y: 70 },
+        ];
+
+        const margin = { top: 20, right: 30, bottom: 30, left: 60 };
+        const width = 800 - margin.left - margin.right;
+        const height = 400 - margin.top - margin.bottom;
+
+        const svg = d3
+          .select('#line-chart')
+          .attr('viewBox', `0 0 ${width + margin.left + margin.right} ${height + margin.top + margin.bottom}`);
+
+        const g = svg
+          .append('g')
+          .attr('transform', `translate(${margin.left},${margin.top})`);
+
+        const xScale = d3
+          .scaleLinear()
+          .domain([0, 5])
+          .range([0, width]);
+
+        const yScale = d3
+          .scaleLinear()
+          .domain([0, 100])
+          .range([height, 0]);
+
+        const line = d3
+          .line()
+          .x((d) => xScale(d.x))
+          .y((d) => yScale(d.y));
+
+        // Grid
+        g.append('g')
+          .attr('class', 'grid')
+          .attr('transform', `translate(0,${height})`)
+          .call(
+            d3
+              .axisBottom(xScale)
+              .tickSize(-height)
+              .tickFormat('')
+          )
+          .selectAll('line')
+          .attr('class', 'grid-line');
+
+        // Axes
+        g.append('g')
+          .attr('class', 'axis')
+          .call(d3.axisLeft(yScale))
+          .selectAll('text')
+          .attr('class', 'axis-label');
+
+        g.append('g')
+          .attr('class', 'axis')
+          .attr('transform', `translate(0,${height})`)
+          .call(d3.axisBottom(xScale))
+          .selectAll('text')
+          .attr('class', 'axis-label');
+
+        // Line path
+        g.append('path')
+          .datum(data)
+          .attr('fill', 'none')
+          .attr('stroke', colors[0])
+          .attr('stroke-width', 2)
+          .attr('d', line);
+
+        // Points
+        g.selectAll('.dot')
+          .data(data)
+          .enter()
+          .append('circle')
+          .attr('class', 'dot')
+          .attr('cx', (d) => xScale(d.x))
+          .attr('cy', (d) => yScale(d.y))
+          .attr('r', 4)
+          .attr('fill', colors[0]);
+      }
+
+      // Bar Chart
+      function drawBarChart() {
+        const data = [
+          { label: 'A', value: 30 },
+          { label: 'B', value: 50 },
+          { label: 'C', value: 40 },
+          { label: 'D', value: 60 },
+          { label: 'E', value: 55 },
+          { label: 'F', value: 70 },
+        ];
+
+        const margin = { top: 20, right: 30, bottom: 30, left: 60 };
+        const width = 800 - margin.left - margin.right;
+        const height = 400 - margin.top - margin.bottom;
+
+        const svg = d3
+          .select('#bar-chart')
+          .attr('viewBox', `0 0 ${width + margin.left + margin.right} ${height + margin.top + margin.bottom}`);
+
+        const g = svg
+          .append('g')
+          .attr('transform', `translate(${margin.left},${margin.top})`);
+
+        const xScale = d3
+          .scaleBand()
+          .domain(data.map((d) => d.label))
+          .range([0, width])
+          .padding(0.1);
+
+        const yScale = d3
+          .scaleLinear()
+          .domain([0, 100])
+          .range([height, 0]);
+
+        // Axes
+        g.append('g')
+          .attr('class', 'axis')
+          .call(d3.axisLeft(yScale))
+          .selectAll('text')
+          .attr('class', 'axis-label');
+
+        g.append('g')
+          .attr('class', 'axis')
+          .attr('transform', `translate(0,${height})`)
+          .call(d3.axisBottom(xScale))
+          .selectAll('text')
+          .attr('class', 'axis-label');
+
+        // Bars
+        g.selectAll('.bar')
+          .data(data)
+          .enter()
+          .append('rect')
+          .attr('class', 'bar')
+          .attr('x', (d) => xScale(d.label))
+          .attr('y', (d) => yScale(d.value))
+          .attr('width', xScale.bandwidth())
+          .attr('height', (d) => height - yScale(d.value))
+          .attr('fill', (d, i) => colors[i % colors.length]);
+      }
+
+      // Scatter Plot
+      function drawScatterChart() {
+        const data = [
+          { x: 10, y: 20 },
+          { x: 20, y: 30 },
+          { x: 30, y: 40 },
+          { x: 40, y: 35 },
+          { x: 50, y: 50 },
+          { x: 60, y: 45 },
+          { x: 70, y: 60 },
+          { x: 80, y: 55 },
+        ];
+
+        const margin = { top: 20, right: 30, bottom: 30, left: 60 };
+        const width = 800 - margin.left - margin.right;
+        const height = 400 - margin.top - margin.bottom;
+
+        const svg = d3
+          .select('#scatter-chart')
+          .attr('viewBox', `0 0 ${width + margin.left + margin.right} ${height + margin.top + margin.bottom}`);
+
+        const g = svg
+          .append('g')
+          .attr('transform', `translate(${margin.left},${margin.top})`);
+
+        const xScale = d3
+          .scaleLinear()
+          .domain([0, 100])
+          .range([0, width]);
+
+        const yScale = d3
+          .scaleLinear()
+          .domain([0, 100])
+          .range([height, 0]);
+
+        // Axes
+        g.append('g')
+          .attr('class', 'axis')
+          .call(d3.axisLeft(yScale))
+          .selectAll('text')
+          .attr('class', 'axis-label');
+
+        g.append('g')
+          .attr('class', 'axis')
+          .attr('transform', `translate(0,${height})`)
+          .call(d3.axisBottom(xScale))
+          .selectAll('text')
+          .attr('class', 'axis-label');
+
+        // Points
+        g.selectAll('.dot')
+          .data(data)
+          .enter()
+          .append('circle')
+          .attr('class', 'dot')
+          .attr('cx', (d) => xScale(d.x))
+          .attr('cy', (d) => yScale(d.y))
+          .attr('r', 6)
+          .attr('fill', (d, i) => colors[i % colors.length])
+          .attr('opacity', 0.8);
+      }
+
+      // Draw all charts
+      drawLineChart();
+      drawBarChart();
+      drawScatterChart();
+    </script>
+  </body>
+</html>

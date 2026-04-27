@@ -1,0 +1,39 @@
+{
+  "name": "graph-themes",
+  "version": "1.0.0",
+  "description": "Portable, extensible graph themes for ECharts, D3, Matplotlib, Plotly, and ggplot2",
+  "main": "themes/core/index.ts",
+  "types": "themes/core/index.ts",
+  "scripts": {
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest",
+    "test:watch": "vitest --watch",
+    "build": "tsc --noEmit"
+  },
+  "keywords": [
+    "themes",
+    "charts",
+    "echarts",
+    "d3",
+    "matplotlib",
+    "plotly",
+    "ggplot2",
+    "visualization",
+    "colors"
+  ],
+  "author": "Khalid Talakshi",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0"
+  },
+  "dependencies": {
+    "echarts": "^5.4.0"
+  },
+  "optionalDependencies": {
+    "d3": "^7.0.0"
+  }
+}

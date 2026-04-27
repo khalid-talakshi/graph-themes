@@ -1,0 +1,61 @@
+{
+  "name": "Devosfera D3 Theme",
+  "description": "D3 color scales and theme configuration for Devosfera",
+  "colors": {
+    "primary": {
+      "blue": "#3b82f6",
+      "blueBright": "#60a5fa",
+      "purple": "#a855f7"
+    },
+    "neutral": {
+      "white": "#ffffff",
+      "lightGray": "#f5f5f5",
+      "gray": "#888888",
+      "darkGray": "#333333",
+      "background": "#111111",
+      "surface": "#1a1a1a",
+      "muted": "#1f1f1f"
+    }
+  },
+  "scales": {
+    "ordinal": [
+      "#3b82f6",
+      "#a855f7",
+      "#60a5fa",
+      "#ec4899",
+      "#f59e0b"
+    ],
+    "sequential": [
+      "#3b82f6",
+      "#2563eb",
+      "#1d4ed8",
+      "#1e40af",
+      "#1e3a8a"
+    ],
+    "diverging": [
+      "#ec4899",
+      "#f472b6",
+      "#f5f5f5",
+      "#60a5fa",
+      "#3b82f6"
+    ],
+    "categorical": [
+      "#3b82f6",
+      "#a855f7",
+      "#60a5fa",
+      "#ec4899",
+      "#f59e0b",
+      "#10b981",
+      "#06b6d4",
+      "#8b5cf6"
+    ]
+  },
+  "background": "#111111",
+  "foreground": "#f5f5f5",
+  "grid": "#333333",
+  "accent": "#3b82f6",
+  "text": {
+    "primary": "#f5f5f5",
+    "secondary": "#a0a0a0"
+  }
+}

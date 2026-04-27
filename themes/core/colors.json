@@ -1,0 +1,52 @@
+{
+  "name": "Devosfera Color Palette",
+  "description": "Color palette extracted from Khalid's Devosfera blog theme",
+  "primary": {
+    "blue": "#3b82f6",
+    "blueBright": "#60a5fa",
+    "purple": "#a855f7"
+  },
+  "neutral": {
+    "white": "#ffffff",
+    "lightGray": "#f5f5f5",
+    "gray": "#888888",
+    "darkGray": "#333333",
+    "background": "#111111",
+    "surface": "#1a1a1a",
+    "muted": "#1f1f1f"
+  },
+  "semantic": {
+    "accent": "#3b82f6",
+    "foreground": "#f5f5f5",
+    "textSecondary": "#a0a0a0",
+    "border": "#333333"
+  },
+  "chart": {
+    "colors": [
+      "#3b82f6",
+      "#a855f7",
+      "#60a5fa",
+      "#ec4899",
+      "#f59e0b"
+    ],
+    "sequential": [
+      "#3b82f6",
+      "#2563eb",
+      "#1d4ed8",
+      "#1e40af",
+      "#1e3a8a"
+    ],
+    "diverging": [
+      "#ec4899",
+      "#f472b6",
+      "#f5f5f5",
+      "#60a5fa",
+      "#3b82f6"
+    ]
+  },
+  "gradients": {
+    "blueGlow": "linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)",
+    "purpleGlow": "linear-gradient(135deg, #a855f7 0%, #7c3aed 100%)",
+    "dark": "linear-gradient(135deg, #1f1f1f 0%, #111111 100%)"
+  }
+}

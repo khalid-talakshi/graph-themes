@@ -1,0 +1,98 @@
+/**
+ * D3 Theme CSS Variables for Devosfera
+ * Use these CSS variables in your D3 visualizations
+ */
+
+:root {
+  /* Primary Colors */
+  --d3-color-primary-blue: #3b82f6;
+  --d3-color-primary-blue-bright: #60a5fa;
+  --d3-color-primary-purple: #a855f7;
+
+  /* Neutral Colors */
+  --d3-color-white: #ffffff;
+  --d3-color-light-gray: #f5f5f5;
+  --d3-color-gray: #888888;
+  --d3-color-dark-gray: #333333;
+  --d3-color-background: #111111;
+  --d3-color-surface: #1a1a1a;
+  --d3-color-muted: #1f1f1f;
+
+  /* Chart Colors - Ordinal Scale */
+  --d3-chart-1: #3b82f6;
+  --d3-chart-2: #a855f7;
+  --d3-chart-3: #60a5fa;
+  --d3-chart-4: #ec4899;
+  --d3-chart-5: #f59e0b;
+  --d3-chart-6: #10b981;
+  --d3-chart-7: #06b6d4;
+  --d3-chart-8: #8b5cf6;
+
+  /* Sequential Scale */
+  --d3-sequential-1: #3b82f6;
+  --d3-sequential-2: #2563eb;
+  --d3-sequential-3: #1d4ed8;
+  --d3-sequential-4: #1e40af;
+  --d3-sequential-5: #1e3a8a;
+
+  /* Diverging Scale */
+  --d3-diverging-1: #ec4899;
+  --d3-diverging-2: #f472b6;
+  --d3-diverging-3: #f5f5f5;
+  --d3-diverging-4: #60a5fa;
+  --d3-diverging-5: #3b82f6;
+
+  /* Text Colors */
+  --d3-text-primary: #f5f5f5;
+  --d3-text-secondary: #a0a0a0;
+
+  /* Grid and Borders */
+  --d3-grid-color: #333333;
+  --d3-border-color: #333333;
+  --d3-accent-color: #3b82f6;
+}
+
+/* D3 SVG Elements */
+svg.d3-chart {
+  background-color: var(--d3-color-background);
+}
+
+.d3-axis {
+  color: var(--d3-text-secondary);
+}
+
+.d3-axis-label {
+  fill: var(--d3-text-primary);
+  font-size: 12px;
+}
+
+.d3-grid-line {
+  stroke: var(--d3-grid-color);
+  stroke-opacity: 0.1;
+}
+
+.d3-tooltip {
+  background-color: var(--d3-color-surface);
+  border: 1px solid var(--d3-border-color);
+  color: var(--d3-text-primary);
+  padding: 8px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.d3-legend {
+  color: var(--d3-text-primary);
+}
+
+.d3-legend-item {
+  display: flex;
+  align-items: center;
+  margin: 4px 0;
+}
+
+.d3-legend-color {
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 2px;
+}
